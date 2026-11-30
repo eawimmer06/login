@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log in</title><link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 <main class="panel">
@@ -14,9 +16,31 @@
     <label for="username">Username</label>
     <input id="username" name="username" type="text" autocomplete="username" required>
     <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <div class="password-container">
+    <input id="password" name="password" type="password"
+           autocomplete="current-password" required>
+
+    <button type="button" id="togglePassword" class="eye-button">
+        <i class="fa-solid fa-eye"></i>
+    </button>
+  </div>
     <button type="submit">Log in</button>
   </form>
   <p>New here? <a th:href="@{/register}">Create an account</a></p>
 </main>
+<script>
+    const password = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", function () {
+        if (password.type === "password") {
+            password.type = "text";
+            togglePassword.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+        } else {
+            password.type = "password";
+            togglePassword.innerHTML = '<i class="fa-solid fa-eye"></i>';
+        }
+    });
+</script>
 </body></html>
+
