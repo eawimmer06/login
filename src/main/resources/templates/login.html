@@ -2,13 +2,12 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in</title><link rel="stylesheet" th:href="@{/css/styles.css}">
-  <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>LOGIN SFU RECQ</title>
+  <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 <body>
+<header><h1>Login</h1></header>
 <main class="panel">
-  <header><h1>Log in</h1></header>
   <p class="notice error" th:if="${param.error}">Incorrect username or password. Please try again.</p>
   <p class="notice success" th:if="${param.registered}">Account created. You can now log in.</p>
   <p class="notice success" th:if="${param.logout}">You have been logged out.</p>
@@ -16,31 +15,9 @@
     <label for="username">Username</label>
     <input id="username" name="username" type="text" autocomplete="username" required>
     <label for="password">Password</label>
-    <div class="password-container">
-    <input id="password" name="password" type="password"
-           autocomplete="current-password" required>
-
-    <button type="button" id="togglePassword" class="eye-button">
-        <i class="fa-solid fa-eye"></i>
-    </button>
-  </div>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
     <button type="submit">Log in</button>
   </form>
   <p>New here? <a th:href="@{/register}">Create an account</a></p>
 </main>
-<script>
-    const password = document.getElementById("password");
-    const togglePassword = document.getElementById("togglePassword");
-
-    togglePassword.addEventListener("click", function () {
-        if (password.type === "password") {
-            password.type = "text";
-            togglePassword.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
-        } else {
-            password.type = "password";
-            togglePassword.innerHTML = '<i class="fa-solid fa-eye"></i>';
-        }
-    });
-</script>
 </body></html>
-
